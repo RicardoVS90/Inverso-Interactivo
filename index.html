@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InVerso interactivo: lecciones 12 y 13</title>
+<meta name="claude:search" content="Versión interactiva de dos lecciones de Escuela Sabática para jóvenes sobre el don de profecía: siete días de estudio por lección, versículos que se abren al tocarlos, notas propias, juegos de preguntas, ordenar versículos y un detector de verdad, con un resumen al final. Tiene una mascota en forma de faro, sobre fondo verde salvia como la portada del folleto. Es como una app de estudio bíblico o un cuaderno de estudio gamificado.">
+<meta name="description" content="Lecciones 12 y 13 de InVerso, «El don de profecía», en versión interactiva: versículos vivos, juegos y resumen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InVerso interactivo · El don de profecía">
+<meta property="og:description" content="Lecciones 12 y 13 con versículos vivos, juegos y resumen al final de cada lección.">
+<meta property="og:url" content="https://ricardovs90.github.io/Inverso-Interactivo/">
+<meta property="og:image" content="https://ricardovs90.github.io/Inverso-Interactivo/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="portada.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sage:#93b27a;--deep:light-dark(#21402c,#0e1d14);--bg:light-dark(#ffffff,#122119);--card:light-dark(#f2f6ee,#1a2e22);--ink:light-dark(#18261d,#eef4ea);--mute:light-dark(#4d5f52,#a9bcab);--acc:#ff6a3d;--acc2:light-dark(#d94a1f,#ff8a62);--line:light-dark(#d7e2cf,#2c4535);--glow:#ffe9a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.v{display:inline;border:0;background:light-dark(#e3eed9,#24402e);color:light-dark(#1f4a2b,#cde6c0);padding:1px 8px;border-radius:7px;font-weight:600;font-size:.94em;white-space:nowrap}
+.v:hover{background:var(--sage);color:#10200f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--deep);color:#eef4ea;display:flex;align-items:center;gap:10px;padding:8px max(12px,3vw);min-height:58px}
+#top .home{background:none;border:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;min-height:44px;padding:0 6px}
+#top .home b{background:#fff;color:var(--deep);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px}
+#top .sp{flex:1}
+#luz{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-weight:700}
+#luz i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+</style>
+<header id="top">
+  <button class="home" id="goHome" aria-label="Inicio"><b>!N</b>InVerso</button>
+  <span class="sp"></span>
+  <span id="luz" title="Puntos de luz"><i></i><span id="luzN">0</span></span>
+</header>
+
+<style>
+#home .hero{background:var(--sage);color:#10200f;padding:28px 0 0;overflow:hidden}
+#home .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:end}
+#home .hero h1{font-size:clamp(34px,6vw,52px);color:#fff}
+#home .hero p{font-size:17px;max-width:30em;margin:0 0 18px}
+#home .kick{font-weight:700;margin-bottom:8px;color:#1b3322}
+.faro{width:100%;max-width:300px;display:block;margin:0 auto}
+.beam{transform-origin:100px 58px;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.eye{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bubble{background:#fff;color:#10200f;border-radius:18px;padding:12px 16px;font-weight:600;position:relative;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.bubble::after{content:"";position:absolute;right:30px;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+#home .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:28px 0}
+.lcard{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.lcard:hover{transform:translateY(-3px);border-color:var(--sage)}
+.lcard .n{font-size:15px;color:var(--mute);font-weight:600}
+.lcard h2{font-size:26px}
+.lcard .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.lcard .bar i{display:block;height:100%;background:var(--acc);width:0}
+.lcard small{color:var(--mute);font-size:14px}
+#home .how{padding:0 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+#home .how div{border-top:3px solid var(--sage);padding-top:10px;color:var(--mute);font-size:15px}
+#home .how b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:620px){#home .hero .wrap{grid-template-columns:1fr}.faro{max-width:220px}}
+</style>
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div style="padding-bottom:28px">
+        <div class="kick">El don de profecía · 4.º trimestre 2026</div>
+        <h1>Las dos últimas lecciones, ahora con vida</h1>
+        <p>Siete días de estudio por lección, versículos que se abren al tocarlos, tus propias notas, juegos y un resumen al cierre de cada lección.</p>
+        <button class="btn" id="startBtn">Empezar la lección 12</button>
+      </div>
+      <div>
+        <div class="bubble" id="homeBubble">¡Hola! Soy Faro. Toca cualquier cita verde y te muestro el versículo.</div>
+        <svg class="faro" viewBox="0 0 200 250" role="img" aria-label="Faro, la mascota">
+          <g class="beam"><path d="M100 58 L200 20 L200 96 Z" fill="#fff6cf" opacity=".55"/><path d="M100 58 L0 20 L0 96 Z" fill="#fff6cf" opacity=".55"/></g>
+          <path d="M10 246 Q60 214 110 226 T200 222 L200 250 L0 250 Z" fill="#6f9459"/>
+          <path d="M70 96 L130 96 L142 236 L58 236 Z" fill="#fff"/>
+          <path d="M100 96 L130 96 L142 236 L100 236 Z" fill="#e8efe1"/>
+          <path d="M66 136 L134 136 L136 156 L64 156 Z" fill="var(--acc)"/>
+          <path d="M61 190 L139 190 L141 210 L59 210 Z" fill="var(--acc)"/>
+          <rect x="62" y="86" width="76" height="12" rx="4" fill="#1d3a26"/>
+          <rect x="76" y="44" width="48" height="42" rx="6" fill="#1d3a26"/>
+          <rect x="82" y="50" width="36" height="30" rx="4" fill="#ffe9a8"/>
+          <circle cx="100" cy="65" r="9" fill="#fff"/>
+          <path d="M72 44 Q100 18 128 44 Z" fill="var(--acc)"/>
+          <circle cx="100" cy="20" r="5" fill="#1d3a26"/>
+          <ellipse class="eye" cx="86" cy="116" rx="5" ry="7" fill="#1d3a26"/>
+          <ellipse class="eye" cx="114" cy="116" rx="5" ry="7" fill="#1d3a26"/>
+          <path d="M88 126 Q100 136 112 126" stroke="#1d3a26" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="78" cy="126" r="5" fill="#ffb59c"/><circle cx="122" cy="126" r="5" fill="#ffb59c"/>
+          <rect x="92" y="214" width="16" height="22" rx="8" fill="#1d3a26"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="cards" id="lcards"></div>
+    <div class="how">
+      <div><b>Versículos vivos</b>Toca una cita para leerla y practicarla en modo memoria.</div>
+      <div><b>Escríbelo aquí</b>Tus notas se guardan en este dispositivo.</div>
+      <div><b>Gana luz</b>Cada día estudiado y cada juego encienden a Faro.</div>
+      <div><b>Para la clase</b>El séptimo día trae las preguntas para debatir en grupo.</div>
+    </div>
+  </div>
+</main>
+
+<style>
+#lesson{display:none}
+#lesson .lhead{background:var(--sage);color:#10200f;padding:22px 0 0}
+#lesson .lhead .k{font-weight:700;font-size:15px}
+#lesson .lhead h1{color:#fff;font-size:clamp(30px,5.4vw,46px)}
+#steps{display:flex;gap:8px;overflow-x:auto;padding:14px 0 16px;scroll-snap-type:x mandatory}
+#steps button{flex:none;scroll-snap-align:start;border:0;background:rgba(255,255,255,.55);border-radius:16px;padding:8px 12px;min-height:44px;text-align:left;line-height:1.15;font-weight:600;font-size:14px}
+#steps button b{display:block;font-size:17px}
+#steps button.on{background:var(--deep);color:#fff}
+#steps button.done:not(.on){background:#fff}
+#steps button.done b::after{content:" ✓";color:var(--acc2)}
+#day{padding:26px 0 30px}
+#day .tag{display:inline-block;background:var(--deep);color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:10px}
+#day h2{font-size:clamp(28px,4.4vw,38px)}
+#day p{max-width:68ch}
+#day .q{background:var(--card);border-radius:18px;padding:16px 18px;margin:18px 0}
+#day .q h3{font-size:17px;margin-bottom:8px}
+#day .q ul{margin:0;padding-left:20px}
+#day .q li{margin:6px 0}
+#day blockquote{margin:18px 0;border-left:5px solid var(--sage);padding:4px 0 4px 16px;color:var(--ink)}
+#day blockquote small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.faroSays{display:flex;gap:12px;align-items:flex-start;margin:20px 0;background:light-dark(#fff4ec,#2c231c);border-radius:18px;padding:14px}
+.faroSays svg{flex:none;width:44px;height:54px}
+.faroSays p{margin:0;font-weight:600}
+.write label{display:block;font-weight:800;margin:20px 0 6px}
+.write textarea{width:100%;min-height:120px;border-radius:14px;border:2px dashed var(--sage);background:var(--bg);color:var(--ink);padding:12px;font:16px/1.5 Archivo,sans-serif;resize:vertical}
+.write small{color:var(--mute);font-size:13px}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:28px;border-top:2px solid var(--line);padding-top:18px}
+.box{border:2px solid var(--line);border-radius:20px;padding:18px;margin:20px 0;background:var(--bg)}
+.box h3{font-size:19px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main id="lesson">
+  <section class="lhead">
+    <div class="wrap">
+      <div class="k" id="lk"></div>
+      <h1 id="lt"></h1>
+      <nav id="steps" aria-label="Días de la lección"></nav>
+    </div>
+  </section>
+  <section class="wrap" id="day"></section>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(8,18,12,.55);align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+#sheet .in{background:var(--bg);width:min(680px,100%);border-radius:24px 24px 0 0;padding:20px max(18px,4vw) 26px;max-height:82vh;overflow:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sheet h3{font-size:24px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#sheet .x{border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
+#sv{font-size:19px;line-height:1.65}
+#sv sup{color:var(--acc2);font-weight:800;margin-right:3px}
+#sv .bl{background:var(--sage);color:transparent;border-radius:5px;cursor:pointer;padding:0 2px}
+#sv .bl.r{background:none;color:var(--acc2);font-weight:700}
+#sheet .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#sheet .src{font-size:13px;color:var(--mute);margin-top:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sr">
+  <div class="in">
+    <h3><span id="sr"></span><button class="x" id="sx" aria-label="Cerrar">×</button></h3>
+    <div id="sv"></div>
+    <div class="acts">
+      <button class="btn" id="smem">Modo memoria</button>
+      <button class="btn ghost" id="scopy">Copiar</button>
+      <a class="btn ghost" id="sgo" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Otras versiones</a>
+    </div>
+    <div class="src" id="ssrc">Reina-Valera 1909 (dominio público), ortografía actualizada. El folleto usa principalmente la Dios Habla Hoy.</div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<style>
+/* widgets */
+.mk{font-size:18px;line-height:2.1}
+.mk sup{color:var(--acc2);font-weight:800;margin:0 3px 0 6px}
+.mk span{cursor:pointer;padding:2px 1px;border-radius:6px}
+.mk .c{outline:2.5px solid var(--acc);outline-offset:1px;border-radius:12px}
+.mk .u{text-decoration:underline 3px var(--sage);text-underline-offset:5px}
+.mk .l1{background:#ffe08a;color:#1a1a1a}.mk .l2{background:#9fd8ff;color:#1a1a1a}.mk .l3{background:#ffb3c8;color:#1a1a1a}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.lists h4{margin:0 0 6px;font-size:15px}
+.lists .g{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:7px 10px;margin:4px 0;background:var(--card);font-size:15px;min-height:40px}
+.lists .g.hit{background:var(--acc);color:#fff;font-weight:700}
+.res{font-weight:800;font-size:20px;margin-top:12px}
+.flip{border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;background:var(--bg);min-height:120px;display:flex;flex-direction:column;gap:6px}
+.flip b{font-size:28px;color:var(--acc2);line-height:1}
+.flip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.flip.on .v{background:#ffffff22;color:#fff}
+.tl{position:relative;margin:30px 4px 10px;height:6px;background:var(--line);border-radius:6px}
+.tl button{position:absolute;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid var(--bg);background:var(--sage);font-weight:800}
+.tl button.on{background:var(--acc);color:#fff}
+.tlL{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600;gap:6px}
+.rain{position:relative;height:90px;overflow:hidden;border-radius:14px;background:linear-gradient(#cfe0c3,#eef4e8);margin:12px 0}
+.rain i{position:absolute;top:-20px;width:3px;height:16px;border-radius:3px;background:#3d7cc4;animation:drop 1.1s linear infinite}
+@keyframes drop{to{transform:translateY(130px)}}
+.par{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;margin:12px 0}
+.par div{background:var(--card);border-radius:14px;padding:12px;font-weight:700}
+.par div small{display:block;font-weight:500;color:var(--mute)}
+.par .eq{background:none;font-size:26px;color:var(--acc2);padding:0}
+.lamp{position:relative;border-radius:18px;overflow:hidden;min-height:190px;padding:26px;background:#fff8e3;color:#2a2410;font-size:19px;line-height:1.6;touch-action:none;cursor:crosshair}
+.lamp .dark{position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) var(--y,50%),rgba(12,22,16,0) 0,rgba(12,22,16,0) 60px,rgba(12,22,16,.97) 120px);pointer-events:none;transition:opacity .4s}
+.lamp.lit .dark{opacity:0}
+.seq button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;margin:6px 0;min-height:48px;font-size:15.5px}
+.seq button b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.seq button.ok{border-color:var(--sage);background:var(--card)}
+.seq button.ok b{background:var(--sage);color:#10200f}
+.seq button.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fun .row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0}
+.fun .row span{font-size:14px;font-weight:600}
+.fun .row i{display:block;height:28px;border-radius:8px;background:var(--sage);transition:width .6s;min-width:6px}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pairs button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px;text-align:left;min-height:56px;font-size:15px}
+.pairs button.sel{border-color:var(--acc)}
+.pairs button.ok{background:var(--sage);color:#10200f;border-color:var(--sage)}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.checks input{width:22px;height:22px;accent-color:var(--acc)}
+</style>
+
+<style>
+/* games */
+.game{background:var(--deep);color:#eef4ea;border-radius:24px;padding:20px;margin:20px 0}
+.game h3{font-size:22px;color:#fff}
+.game .hint{color:#b9cdb9}
+.gq{font-size:20px;font-weight:700;margin:14px 0}
+.gopts{display:grid;gap:10px}
+.gopts button{border:2px solid #ffffff33;background:#ffffff10;border-radius:14px;padding:12px 14px;text-align:left;min-height:50px;font-size:16px;color:#fff}
+.gopts button.ok{background:var(--sage);color:#10200f;border-color:var(--sage)}
+.gopts button.no{background:var(--acc);border-color:var(--acc)}
+.timer{height:8px;background:#ffffff22;border-radius:8px;overflow:hidden;margin-top:8px}
+.timer i{display:block;height:100%;background:var(--glow);width:100%}
+.ghead{display:flex;justify-content:space-between;gap:10px;font-weight:700;flex-wrap:wrap}
+.pool,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border-radius:14px}
+.built{background:#ffffff14;border:2px dashed #ffffff44;margin-bottom:10px}
+.pool button,.built button{border:0;border-radius:10px;padding:8px 12px;min-height:44px;background:#fff;color:#10200f;font-weight:600}
+.built button{background:var(--glow)}
+.det{text-align:center}
+.det .st{background:#fff;color:#10200f;border-radius:18px;padding:26px 18px;font-size:20px;font-weight:700;min-height:130px;display:grid;place-items:center;margin:14px 0}
+.det .bs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.det .bs button{min-height:54px;border-radius:14px;border:0;font-weight:800;font-size:17px}
+.fb{min-height:26px;font-weight:600;margin-top:10px}
+</style>
+
+<style>
+/* summary */
+.sum .big{background:var(--sage);color:#10200f;border-radius:24px;padding:22px;margin:16px 0}
+.sum .big h3{font-size:clamp(22px,3.6vw,30px);color:#fff}
+.sum .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.sum .stats div{background:var(--card);border-radius:16px;padding:12px;text-align:center;font-size:14px;color:var(--mute)}
+.sum .stats b{display:block;font-size:30px;color:var(--ink)}
+.sum ol{padding-left:22px}.sum ol li{margin:8px 0}
+.kp{display:grid;gap:10px;margin:12px 0}
+.kp div{background:var(--card);border-radius:14px;padding:12px 14px;font-weight:600;display:flex;gap:10px}
+.kp div::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--acc);margin-top:6px}
+footer{background:var(--deep);color:#b9cdb9;font-size:13px;padding:20px 0}
+</style>
+
+<footer><div class="wrap">Basado en InVerso, «El don de profecía», 4.º trimestre 2026 (Departamento de Escuela Sabática de la Asociación General). Contenido presentado con palabras propias para acompañar el estudio del folleto. Versículos: Reina-Valera 1909.<br>Versión interactiva: Ricardo Vera · Rickelisoft.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('inv26:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('inv26:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Versículos (RV1909, ortografía actualizada) ---------- */
+const V={
+"Hechos 2:17-21":[[17,"Y será en los postreros días, dice Dios, derramaré de mi Espíritu sobre toda carne, y vuestros hijos y vuestras hijas profetizarán; y vuestros mancebos verán visiones, y vuestros viejos soñarán sueños:"],[18,"Y de cierto sobre mis siervos y sobre mis siervas en aquellos días derramaré de mi Espíritu, y profetizarán."],[19,"Y daré prodigios arriba en el cielo, y señales abajo en la tierra, sangre y fuego y vapor de humo:"],[20,"El sol se volverá en tinieblas, y la luna en sangre, antes que venga el día del Señor, grande y manifiesto;"],[21,"Y será que todo aquel que invocare el nombre del Señor, será salvo."]],
+"Hechos 2:21":[[21,"Y será que todo aquel que invocare el nombre del Señor, será salvo."]],
+"Hechos 2:41":[[41,"Así que, los que recibieron su palabra, fueron bautizados: y fueron añadidas a ellos aquel día como tres mil personas."]],
+"Hechos 2:4":[[4,"Y fueron todos llenos del Espíritu Santo, y comenzaron a hablar en otras lenguas, como el Espíritu les daba que hablasen."]],
+"Joel 2:28-29":[[28,"Y será que después de esto derramaré mi espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros viejos soñarán sueños, y vuestros mancebos verán visiones."],[29,"Y aun también sobre los siervos y sobre las siervas derramaré mi espíritu en aquellos días."]],
+"Joel 2:23":[[23,"Vosotros también, hijos de Sión, alegraos y gozaos en Jehová vuestro Dios; porque os ha dado la primera lluvia arreglada a justicia, y hará descender sobre vosotros lluvia temprana y tardía como al principio."]],
+"Joel 2:30-31":[[30,"Y daré prodigios en el cielo y en la tierra, sangre, y fuego, y columnas de humo."],[31,"El sol se tornará en tinieblas, y la luna en sangre, antes que venga el día grande y espantoso de Jehová."]],
+"Marcos 15:33":[[33,"Y cuando vino la hora de sexta, fueron hechas tinieblas sobre toda la tierra hasta la hora de nona."]],
+"Mateo 24:29-30":[[29,"Y luego después de la aflicción de aquellos días, el sol se obscurecerá, y la luna no dará su lumbre, y las estrellas caerán del cielo, y las virtudes de los cielos serán conmovidas."],[30,"Y entonces se mostrará la señal del Hijo del hombre en el cielo; y entonces lamentarán todas las tribus de la tierra, y verán al Hijo del hombre que vendrá sobre las nubes del cielo, con grande poder y gloria."]],
+"Apocalipsis 6:12-13":[[12,"Y miré cuando él abrió el sexto sello, y he aquí fue hecho un gran terremoto; y el sol se puso negro como un saco de cilicio, y la luna se puso toda como sangre;"],[13,"Y las estrellas del cielo cayeron sobre la tierra, como la higuera echa sus higos cuando es movida de gran viento."]],
+"Efesios 4:11-13":[[11,"Y él mismo dio unos, ciertamente apóstoles; y otros, profetas; y otros, evangelistas; y otros, pastores y doctores;"],[12,"Para perfección de los santos, para la obra del ministerio, para edificación del cuerpo de Cristo;"],[13,"Hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a un varón perfecto, a la medida de la edad de la plenitud de Cristo."]],
+"Isaías 8:20":[[20,"¡A la ley y al testimonio! Si no dijeren conforme a esto, es porque no les ha amanecido."]],
+"Mateo 7:15-20":[[15,"Guardaos de los falsos profetas, que vienen a vosotros con vestidos de ovejas, mas de dentro son lobos rapaces."],[16,"Por sus frutos los conoceréis. ¿Cógense uvas de los espinos, o higos de los abrojos?"],[17,"Así, todo buen árbol lleva buenos frutos; mas el árbol maleado lleva malos frutos."],[18,"No puede el buen árbol llevar malos frutos, ni el árbol maleado llevar frutos buenos."],[19,"Todo árbol que no lleva buen fruto, es cortado y echado en el fuego."],[20,"Así que, por sus frutos los conoceréis."]],
+"Mateo 24:24":[[24,"Porque se levantarán falsos Cristos, y falsos profetas, y darán señales grandes y prodigios; de tal manera que engañarán, si es posible, aun a los escogidos."]],
+"2 Pedro 2:1":[[1,"Pero hubo también falsos profetas en el pueblo, como habrá entre vosotros falsos doctores, que introducirán encubiertamente herejías de perdición, y negarán al Señor que los rescató, atrayendo sobre sí mismos acelerada perdición."]],
+"Números 12:6":[[6,"Y él les dijo: Oíd ahora mis palabras: si tuviereis profeta de Jehová, le apareceré en visión, en sueños hablaré con él."]],
+"Proverbios 1:23":[[23,"Volveos a mi reprensión: he aquí yo os derramaré mi espíritu, y os haré saber mis palabras."]],
+"Isaías 44:3":[[3,"Porque yo derramaré aguas sobre el secadal, y ríos sobre la tierra árida: mi espíritu derramaré sobre tu generación, y mi bendición sobre tus renuevos."]],
+"Hechos 10:45":[[45,"Y se espantaron los fieles que eran de la circuncisión, que habían venido con Pedro, de que también sobre los gentiles se derramase el don del Espíritu Santo."]],
+"Hechos 4:31":[[31,"Y como hubieron orado, el lugar en que estaban congregados tembló; y todos fueron llenos del Espíritu Santo, y hablaron la palabra de Dios con confianza."]],
+"Efesios 5:18":[[18,"Y no os embriaguéis de vino, en lo cual hay disolución; mas sed llenos de Espíritu."]],
+"Hechos 1:8":[[8,"Mas recibiréis la virtud del Espíritu Santo que vendrá sobre vosotros; y me seréis testigos en Jerusalén, en toda Judea, y Samaria, y hasta lo último de la tierra."]],
+"Romanos 8:14":[[14,"Porque todos los que son guiados por el Espíritu de Dios, los tales son hijos de Dios."]],
+"Romanos 8:26":[[26,"Y asimismo también el Espíritu ayuda nuestra flaqueza: porque qué hemos de pedir como conviene, no lo sabemos; sino que el mismo Espíritu pide por nosotros con gemidos indecibles."]],
+"Gálatas 5:16":[[16,"Digo pues: Andad en el Espíritu, y no satisfagáis la concupiscencia de la carne."]],
+"Gálatas 5:22-23":[[22,"Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe,"],[23,"Mansedumbre, templanza: contra tales cosas no hay ley."]],
+"Apocalipsis 12:17":[[17,"Y el dragón fue airado contra la mujer; y se fue a hacer guerra contra los otros de la simiente de ella, los cuales guardan los mandamientos de Dios, y tienen el testimonio de Jesucristo."]],
+"Apocalipsis 19:10":[[10,"Y yo me eché a sus pies para adorarle. Y él me dijo: Mira que no lo hagas: yo soy siervo contigo, y con tus hermanos que tienen el testimonio de Jesús: adora a Dios; porque el testimonio de Jesús es el espíritu de la profecía."]],
+"Apocalipsis 22:9":[[9,"Y él me dijo: Mira que no lo hagas: porque yo soy siervo contigo, y con tus hermanos los profetas, y con los que guardan las palabras de este libro. Adora a Dios."]],
+"Isaías 30:21":[[21,"Entonces tus oídos oirán a tus espaldas palabra que diga: Este es el camino, andad por él; y no echéis a la mano derecha, ni tampoco torzáis a la mano izquierda."]],
+"2 Pedro 1:18-19":[[18,"Y nosotros oímos esta voz enviada del cielo, cuando estábamos juntamente con él en el monte santo."],[19,"Tenemos también la palabra profética más permanente, a la cual hacéis bien de estar atentos como a una antorcha que alumbra en lugar oscuro hasta que el día esclarezca, y el lucero de la mañana salga en vuestros corazones."]],
+"2 Pedro 1:19":[[19,"Tenemos también la palabra profética más permanente, a la cual hacéis bien de estar atentos como a una antorcha que alumbra en lugar oscuro hasta que el día esclarezca, y el lucero de la mañana salga en vuestros corazones."]],
+"2 Timoteo 3:16-17":[[16,"Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,"],[17,"Para que el hombre de Dios sea perfecto, enteramente instruido para toda buena obra."]],
+"2 Timoteo 3:13":[[13,"Mas los malos hombres y los engañadores, irán de mal en peor, engañando y siendo engañados."]],
+"2 Timoteo 4:3-4":[[3,"Porque vendrá tiempo cuando no sufrirán la sana doctrina; antes, teniendo comezón de oír, se amontonarán maestros conforme a sus concupiscencias,"],[4,"Y apartarán de la verdad el oído y se volverán a las fábulas."]],
+"Juan 1:1-3":[[1,"En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios."],[2,"Este era en el principio con Dios."],[3,"Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fue hecho."]],
+"Juan 7:38":[[38,"El que cree en mí, como dice la Escritura, ríos de agua viva correrán de su vientre."]],
+"Lucas 24:27":[[27,"Y comenzando desde Moisés, y de todos los profetas, declarábales en todas las Escrituras lo que de él decían."]],
+"2 Crónicas 20:12":[[12,"¡Oh Dios nuestro! ¿no los juzgarás tú? porque en nosotros no hay fuerza contra tan grande multitud que viene contra nosotros: no sabemos lo que hemos de hacer, mas a ti volvemos nuestros ojos."]],
+"2 Crónicas 20:15-20":[[15,"Y dijo: Oíd, Judá todo, y vosotros moradores de Jerusalén, y tú, rey Josafat. Jehová os dice así: No temáis ni os amedrentéis delante de esta tan grande multitud; porque no es vuestra la guerra, sino de Dios."],[16,"Mañana descenderéis contra ellos: he aquí que ellos subirán por la cuesta de Sis, y los hallaréis junto al arroyo, antes del desierto de Jeruel."],[17,"No habrá para qué vosotros peleéis en este caso: paraos, estad quedos, y ved la salvación de Jehová con vosotros. Oh Judá y Jerusalén, no temáis ni desmayéis; salid mañana contra ellos, que Jehová será con vosotros."],[18,"Entonces Josafat se inclinó rostro por tierra, y asimismo todo Judá y los moradores de Jerusalén se postraron delante de Jehová, y adoraron a Jehová."],[19,"Y levantáronse los levitas de los hijos de Coat y de los hijos de Coré, para alabar a Jehová el Dios de Israel a grande y alta voz."],[20,"Y como se levantaron por la mañana, salieron por el desierto de Tecoa. Y mientras ellos salían, Josafat estando en pie, dijo: Oídme, Judá y moradores de Jerusalén. Creed a Jehová vuestro Dios, y seréis seguros; creed a sus profetas, y seréis prosperados."]],
+"2 Crónicas 20:20":[[20,"Y como se levantaron por la mañana, salieron por el desierto de Tecoa. Y mientras ellos salían, Josafat estando en pie, dijo: Oídme, Judá y moradores de Jerusalén. Creed a Jehová vuestro Dios, y seréis seguros; creed a sus profetas, y seréis prosperados."]],
+"2 Crónicas 20:22":[[22,"Y como comenzaron con clamor y alabanza, puso Jehová contra los hijos de Amón, de Moab, y del monte de Seir, las emboscadas de ellos mismos que venían contra Judá, y matáronse."]],
+"1 Reyes 17:16":[[16,"Y la tinaja de la harina no escaseó, ni se menguó la botija del aceite, conforme a la palabra que Jehová había dicho por Elías."]],
+"Mateo 10:40-41":[[40,"El que os recibe a vosotros, a mí recibe; y el que a mí recibe, recibe al que me envió."],[41,"El que recibe profeta en nombre de profeta, merced de profeta recibirá; y el que recibe justo en nombre de justo, merced de justo recibirá."]],
+"Apocalipsis 1:3":[[3,"Bienaventurado el que lee, y los que oyen las palabras de esta profecía, y guardan las cosas en ella escritas: porque el tiempo está cerca."]],
+"Proverbios 29:18":[[18,"Sin profecía el pueblo será disipado: mas el que guarda la ley, bienaventurado él."]],
+"Jeremías 26:4-6":[[4,"Les dirás pues: Así ha dicho Jehová: Si no me oyereis para andar en mi ley, la cual di delante de vosotros,"],[5,"Para atender a las palabras de mis siervos los profetas, que yo os envío, madrugando en enviarlos, a los cuales no habéis oído;"],[6,"Yo pondré esta casa como Silo, y daré esta ciudad en maldición a todas las gentes de la tierra."]],
+"1 Corintios 2:2":[[2,"Porque no me propuse saber algo entre vosotros, sino a Jesucristo, y a éste crucificado."]],
+"Gálatas 6:14":[[14,"Mas lejos esté de mí gloriarme, sino en la cruz de nuestro Señor Jesucristo, por el cual el mundo me es crucificado a mí, y yo al mundo."]],
+"Juan 8:32":[[32,"Y conoceréis la verdad, y la verdad os libertará."]],
+"Mateo 4:4":[[4,"Y él respondiendo, dijo: Escrito está: No con solo el pan vivirá el hombre, mas con toda palabra que sale de la boca de Dios."]],
+"2 Tesalonicenses 2:11-12":[[11,"Por tanto, pues, les envía Dios operación de error, para que crean a la mentira;"],[12,"Para que sean condenados todos los que no creyeron a la verdad, antes consintieron a la iniquidad."]],
+"Génesis 3:4-5":[[4,"Entonces la serpiente dijo a la mujer: No moriréis;"],[5,"Mas sabe Dios que el día que comiereis de él, serán abiertos vuestros ojos, y seréis como dioses sabiendo el bien y el mal."]],
+"Eclesiastés 9:5":[[5,"Porque los que viven saben que han de morir: mas los muertos nada saben, ni tienen más paga; porque su memoria es puesta en olvido."]],
+"Romanos 6:23":[[23,"Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro."]],
+"Miqueas 5:2":[[2,"Mas tú, Belén Efrata, pequeña para ser en los millares de Judá, de ti me saldrá el que será Señor en Israel; y sus salidas son desde el principio, desde los días del siglo."]],
+"Isaías 7:14":[[14,"Por tanto el mismo Señor os dará señal: He aquí que la virgen concebirá, y parirá hijo, y llamará su nombre Emmanuel."]],
+"Zacarías 9:9":[[9,"Alégrate mucho, hija de Sión; da voces de júbilo, hija de Jerusalén: he aquí, tu rey vendrá a ti, justo y salvador, humilde, y cabalgando sobre un asno, así sobre un pollino hijo de asna."]],
+"Salmos 22:18":[[18,"Partieron entre sí mis vestidos, y sobre mi ropa echaron suertes."]],
+"Isaías 53:5":[[5,"Mas él herido fue por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados."]]
+};
+
+/* ---------- Faro pequeño ---------- */
+const mini='<svg viewBox="0 0 44 54" aria-hidden="true"><path d="M14 14h16l4 38H10z" fill="#fff" stroke="#1d3a26" stroke-width="2"/><path d="M12 26h20l1 6H11z" fill="#ff6a3d"/><rect x="13" y="4" width="18" height="11" rx="3" fill="#1d3a26"/><rect x="16" y="6" width="12" height="7" rx="2" fill="#ffe9a8"/><circle cx="18" cy="20" r="2" fill="#1d3a26"/><circle cx="26" cy="20" r="2" fill="#1d3a26"/><path d="M18 23q4 3 8 0" stroke="#1d3a26" stroke-width="1.6" fill="none"/></svg>';
+
+/* ---------- Lecciones ---------- */
+const DAYS=["inTro","inTerioriza","inTerpreta","inVestiga","inVita","imPlícate","inQuiere"];
+const L={
+12:{n:12,k:"Duodécima semana · Hechos 2:1-21",t:"Revelaciones proféticas del fin de los tiempos",
+idea:"Dios no le puso fecha de caducidad al don de profecía: prometió derramar su Espíritu y hablar por medio de profetas también en los últimos días.",
+key:["En la Biblia, Dios promete enviar profetas verdaderos en los últimos días.","En Apocalipsis, el testimonio de Jesús es el espíritu de profecía: Jesús se da a conocer por medio de los profetas.","El don de profecía es uno de los dones espirituales fundamentales que Dios dio para que la iglesia prospere."],
+recap:["Los dones existen para edificar la iglesia y la profecía aparece en las cuatro listas de Pablo.","Pentecostés fue la lluvia temprana; la lluvia tardía llegará antes del fin.","El mensajero del tiempo del fin exalta a Jesús, llama al arrepentimiento y prepara para la misión.","Pasajes sobre recibir y ser llenos del Espíritu.","El «testimonio de Jesús» es un mensaje que viene de Jesús: el espíritu de profecía.","Los dones son para la misión; la estrategia más eficaz del enemigo es que no leamos.","Preguntas para la clase."],
+days:[
+{t:"Cláusula de caducidad",b:[
+["p","Algunas leyes traen una «cláusula de caducidad»: vencen solas en una fecha fijada. Muchas veces se usan para devolver a los ciudadanos derechos que se restringieron durante una emergencia."],
+["p","Entonces, ¿le puso Dios una fecha de vencimiento al don de profecía? ¿Habrá un momento antes del regreso de Jesús en que deje de manifestarse? Para responder, primero hay que entender por qué este don es clave para que la iglesia funcione. El Nuevo Testamento trae varias listas de dones espirituales: parecidas, distintas en detalles y complementarias."],
+["w","gifts"],
+["p","Todos los dones tienen el mismo propósito: alimentar y edificar a la iglesia y ayudarla a proclamar el evangelio, hasta llegar a la madurez plena ({Efesios 4:11-13}). Pablo menciona la profecía (implícita en «profetas») en las cuatro listas, mientras que casi todos los demás aparecen una sola vez. Esa frecuencia sugiere que es uno de los dones más importantes."],
+["w","traits"],
+["p","Ver cómo Dios usó a los profetas en la Biblia nos da una idea clara de cómo podría usarlos hoy. Esta semana veremos el don profético en el tiempo del fin —su función especial y su permanencia— y el papel del ministerio de Elena G. de White a medida que se acerca la segunda venida."],
+["f","Primer desafío: marca el pasaje de abajo como lo harías en tu folleto. ¿Por qué crees que Pedro citó a Joel justo en Pentecostés?"],
+["w","mark:Hechos 2:17-21"],
+["write","Mi esquema o mapa conceptual de Hechos 2"]]},
+{t:"Promesas para los últimos días",b:[
+["p","{Hechos 2:17-21} es una de las citas del Antiguo Testamento más largas dentro del Nuevo. En su sermón en Jerusalén, Pedro citó Joel 2 y afirmó que se estaba cumpliendo ante sus ojos en Pentecostés."],
+["p","¿Y las señales en el cielo? Pedro probablemente habría respondido que ya se cumplieron: pocos días antes, mientras Jesús estaba en la cruz, el sol se oscureció por tres horas ({Marcos 15:33}). Aun así, hoy seguimos esperando un cumplimiento más completo. La pista está en el propio Joel, que habla de lluvia temprana y tardía ({Joel 2:23})."],
+["w","rain"],
+["p","Las señales en el sol y la luna aparecen también en el sermón profético de Jesús ({Mateo 24:29-30}) y en Juan ({Apocalipsis 6:12-13}), ambos apuntando a las señales cósmicas previas a la segunda venida. Por eso la profecía de Joel ({Joel 2:30-31}) tendrá su cumplimiento definitivo poco antes del regreso de Cristo."],
+["p","En el centro de Joel está la promesa del Espíritu derramado sobre el pueblo de Dios, que incluye el don de profecía en hombres y mujeres con visiones y sueños. Así como Dios usó profetas en la iglesia primitiva, podemos esperar algo similar en la iglesia del tiempo del fin."],
+["q","Para pensar",["Según {Hechos 2:21}, ¿cuál será el resultado final del derramamiento del Espíritu y de las profecías de los últimos días?","Aunque muchos cristianos descartan que haya profetas hoy, ¿por qué un creyente en la Biblia debería estar abierto al don profético en nuestro tiempo?"]],
+["write","Escríbelo aquí"]]},
+{t:"Manifestaciones modernas",b:[
+["p","La mayoría de los creyentes acepta a los profetas bíblicos, pero muchos miran con desconfianza cualquier manifestación actual del don. Sin embargo, la Biblia promete que en los últimos días el Espíritu guiará por medio de visiones y sueños. Entonces, si la promesa de {Joel 2:28-29} es real, ¿cómo se vería?"],
+["p","Pentecostés, en el año 31 d. C., es la mejor imagen de lo que vendrá: Jesús exaltado, arrepentimiento masivo y un pueblo preparado para la misión. El sermón de Pedro, centrado en Cristo y lleno del Espíritu, llevó a unas tres mil personas al bautismo ({Hechos 2:41}). Esa lluvia temprana plantó una semilla preciosa: la iglesia."],
+["quote","La lluvia temprana se dio para que la semilla germinara; la tardía se dará al final para que madure la cosecha.","Idea de Elena G. de White, El conflicto de los siglos (ACES, 2015), p. 669"],
+["p","Es decir, el don profético en los últimos días se parecerá mucho a lo que pasó en Pentecostés. El libro de Hechos anticipa lo que volverá a ocurrir. Y el don será para jóvenes y ancianos, hombres y mujeres, a quienes el Espíritu elija."],
+["w","marks"],
+["q","Para pensar",["Después de repasar el pasaje que marcaste, ¿cuáles son tus conclusiones? ¿Qué preguntas te surgen? ¿Qué partes te cuestan?","¿Cuánto has aprovechado el don que recibimos por medio del ministerio de Elena G. de White?","Memoriza tu pasaje favorito de Hechos 2. Escríbelo varias veces."]],
+["write","Escríbelo aquí"]]},
+{t:"Investiga el Espíritu",b:[
+["p","¿Cómo te ayudan estos pasajes a entender mejor la importancia de recibir el Espíritu Santo? Toca cada uno y anota lo que descubras."],
+["w","cols:El Espíritu derramado|Proverbios 1:23,Isaías 44:3,Hechos 10:45;Llenos del Espíritu|Hechos 2:4,Hechos 4:31,Efesios 5:18;Frutos de una vida llena del Espíritu|Hechos 1:8,Romanos 8:14,Romanos 8:26,Gálatas 5:16,Gálatas 5:22-23"],
+["q","Para pensar",["¿Qué otros versículos o promesas te vienen a la mente en relación con {Hechos 2:17-21}?","Repasa el pasaje de Hechos 2 que memorizaste."]],
+["write","Escríbelo aquí"]]},
+{t:"El testimonio de Jesús",b:[
+["p","Apocalipsis 12 resume el gran conflicto desde el cielo hasta el final. El versículo 17 da dos marcas de la iglesia del tiempo del fin: guarda los mandamientos (incluido el sábado) y tiene «el testimonio de Jesús» ({Apocalipsis 12:17}). ¿Qué significa eso?"],
+["w","testimony"],
+["p","Además, Apocalipsis identifica el testimonio de Jesús con el «espíritu de profecía» ({Apocalipsis 19:10}; {Apocalipsis 22:9}). Tiene sentido: si el testimonio viene de Jesús, se refiere a la revelación profética que él da a su iglesia. Juan mismo era profeta y su ministerio muestra qué es tener ese testimonio."],
+["p","Así como Dios envió profetas a Israel y a Judá, y a Juan para la iglesia primitiva, también surgirán profetas en los últimos días. La Biblia no deja dudas: el pueblo de Dios del fin puede esperar mensajes proféticos que lo ayuden."],
+["q","Para pensar",["¿Qué evidencias has visto de que el ministerio de Elena G. de White puede considerarse un ejemplo del «espíritu de profecía» ({Apocalipsis 19:10})?"]],
+["write","Escríbelo aquí"]]},
+{t:"Todo acerca de la misión",b:[
+["p","En Efesios 4, Pablo muestra que los dones existen para que los creyentes cumplan la misión de Dios ({Efesios 4:11-13}). El ministerio de Elena G. de White tuvo el mismo propósito."],
+["quote","Los adventistas deben destacarse por levantar a Cristo ante el mundo. El sábado y las demás verdades se proclaman, pero Cristo es el gran centro de atracción: en la cruz se encuentran la misericordia y la verdad.","Resumen de Elena G. de White, Obreros evangélicos (ACES, 2015), p. 162"],
+["p","Ella insistió en que cada miembro está llamado a la misión, trabajando unido con otros como «pescadores de hombres» (El evangelismo, pp. 116, 118). Y no solo lo escribió: fue misionera en Europa en la década de 1880 y en Australia en la de 1890."],
+["p","El dragón está «airado» contra el pueblo del fin ({Apocalipsis 12:17}) justamente por este llamado al compromiso y la misión. Por medio del espíritu de profecía, Dios desenmascaró los engaños que vendrían y nos dice: «Este es el camino, andad por él» ({Isaías 30:21}). Por eso el enemigo intenta desacreditar esa voz:"],
+["w","strategies"],
+["p","Para profundizar: Elena G. de White, Fundamentos de la educación cristiana, cap. 9; David J. B. Trim, «Elena G. de White y la misión adventista»; Erton Köhler, «Nuestro mandato misionero», Adventist World (abril 2020); whiteestate.org/absg/12."],
+["write","¿Qué paso concreto de misión puedo dar esta semana?"]]},
+{t:"Preguntas para la clase",b:[
+["f","Este es el día de puesta en común. Usa estas preguntas para el debate en tu clase o grupo pequeño."],
+["q","Profetas de los últimos días",["¿Qué clase de derramamiento del Espíritu promete Dios para los últimos días? ({Hechos 2:17-21})","¿Quiénes recibirán visiones, sueños y profecías? ({Joel 2:28-29})","¿Con qué tiempo y qué evento se relacionan las señales en el cielo de Hechos 2:19-20? ({Mateo 24:29-30})","Reflexión: ¿por qué a muchos cristianos les cuesta aceptar que Dios envíe profetas hoy?"]],
+["q","El espíritu de profecía",["¿Cuáles son las marcas de la iglesia de Dios en los últimos tiempos? ({Apocalipsis 12:17})","¿Qué es el testimonio de Jesús? ({Apocalipsis 19:10})","¿Quiénes son los «consiervos» o «hermanos» que tienen el espíritu de profecía? ({Apocalipsis 22:9})","Reflexión: ¿qué le dirías a alguien que no cree en profetas modernos porque «solo cree en la Biblia»?"]],
+["q","Los dones del Espíritu",["¿Qué indica que los profetas aparezcan en todas las listas de dones? ({Efesios 4:11-13}; Romanos 12:6-8; 1 Corintios 12:8-10, 28)","¿Por qué la profecía es un don fundamental para el bienestar de la iglesia?","Reflexión: ¿qué libros de Elena G. de White has leído y cómo te influyeron?"]],
+["write","Mis respuestas para la clase"]]}
+]},
+13:{n:13,k:"Decimotercera semana · 2 Crónicas 20",t:"Bendiciones de la palabra profética",
+idea:"Creer a Dios y a sus profetas trae seguridad y prosperidad: la palabra profética confirma la Biblia, nos protege del error y nos acerca a Jesús.",
+key:["La Biblia promete bendiciones especiales a quienes escuchan a los profetas y reciben su consejo.","El don genuino de profecía siempre exalta a Jesús y acerca las personas a él.","Los verdaderos profetas confirman la Biblia y fortalecen la fe en ella."],
+recap:["La profecía confirma la Biblia: es una lámpara en un lugar oscuro.","Josafat creyó a los profetas y Dios le dio la victoria.","La palabra profética es el detector de Dios para separar la verdad del error.","Recibir, escuchar y obedecer a los profetas trae bendición; apartarse trae ruina.","La verdadera profecía exalta a Cristo.","Hay que «probar» por uno mismo los escritos de Elena G. de White.","Preguntas para la clase y cierre del trimestre."],
+days:[
+{t:"La profecía confirma la Biblia",b:[
+["p","Dios nunca pide fe ciega. La naturaleza —aun después de miles de años de pecado— habla de un Creador de poder increíble (basta mirar las imágenes del telescopio James Webb) y también de un Dios de amor."],
+["p","Pedro escuchó la voz de Dios en el monte santo, algo que muchos desearían vivir. Pero aun así afirmó que hay una prueba más firme que haber sido testigo ocular: la palabra profética, que brilla como una lámpara en un lugar oscuro ({2 Pedro 1:18-19}). Pruébalo abajo: mueve el dedo o el mouse para iluminar."],
+["w","lamp"],
+["p","Dios habló por profetas canónicos (cuyos escritos están en la Biblia) y no canónicos. La evidencia sobra; la pregunta es si estamos dispuestos a aceptarla. Los profetas reavivan a la iglesia llamándola de vuelta a las Escrituras como base de la fe. Pablo lo hizo ({2 Timoteo 3:16-17}) y advirtió que los engañadores irían en aumento ({2 Timoteo 3:13}), así que dependeremos cada vez más de la Biblia."],
+["p","Pablo siguió a Jesús, el mayor profeta, que es la Palabra misma ({Juan 1:1-3}). Jesús exaltó las Escrituras ({Juan 7:38}) y las usó para fortalecer a sus discípulos aun antes de revelarse resucitado ({Lucas 24:27}). Una de las mayores bendiciones del don de profecía es que confirma la Biblia: siempre remite a la Palabra como única regla de fe y práctica."],
+["p","Hoy la Biblia está en todas partes, pero en tiempos de Jesús había pocos rollos y la gente común casi no tenía acceso a ellos. Muchos que hoy se dicen profetas debilitan la Biblia sutilmente; los genuinos fortalecen la fe en ella."],
+["f","Marca 2 Crónicas 20:15-20 y presta atención a los beneficios de escuchar la palabra profética."],
+["w","mark:2 Crónicas 20:15-20"],
+["write","Mi esquema o mapa conceptual de 2 Crónicas 20"]]},
+{t:"Un pueblo establecido y próspero",b:[
+["p","Las bendiciones que Dios quiere dar dependen de nuestra disposición a cooperar. Muchas veces Israel se las perdió por resistir a los profetas. Josafat, en cambio, fue un rey de Judá que aceptó su mensaje y guió a su pueblo a seguir el consejo de Dios."],
+["p","Cuando moabitas, amonitas y sus aliados marcharon contra Judá, Josafat convocó al pueblo a ayunar y orar. Reconoció en público que no tenían ni sabiduría ni fuerza: «a ti volvemos nuestros ojos» ({2 Crónicas 20:12}). Dios respondió por medio del profeta Jahaziel: no teman, la batalla es del Señor."],
+["p","Habría sido fácil mirar el tamaño del ejército enemigo. Pero Josafat confió en la palabra profética, madrugó para animar al pueblo y les dijo: crean en Dios y estarán seguros; crean a sus profetas y prosperarán ({2 Crónicas 20:20}). El pueblo salió con valor y alabanza, y Dios les dio la victoria ({2 Crónicas 20:22})."],
+["w","seq"],
+["p","Los profetas ayudaban a Israel a saber qué batallas pelear y cómo terminarían. Hoy la palabra profética sigue siendo necesaria para entender lo que enfrentamos y prepararnos para lo que viene: quien la rechaza se desvía, quien la escucha se fortalece."],
+["q","Para pensar",["¿Cuál fue el resultado de la batalla cuando Josafat y el pueblo siguieron el consejo profético?","¿De qué maneras crees que Dios fortalece y prospera a quienes creen en sus profetas?"]],
+["write","Escríbelo aquí"]]},
+{t:"La profecía como detector divino de la verdad",b:[
+["p","¿Sigue habiendo bendición para quien cree en los profetas hoy? El mundo cristiano es complejo: algunos estudiosos calculan más de 45.000 confesiones cristianas. ¿Cómo una fe que nació unida bajo Jesús se dividió tanto? Por las muchas interpretaciones de la Escritura, que a menudo se contradicen."],
+["p","Desde el Edén, la confusión es la estrategia favorita de Satanás: mezclar verdad y error en la dosis justa ({Génesis 3:4-5}). Engañó al pueblo de Dios a lo largo de la historia e incluso intentó engañar a Jesús, que respondió con un claro «Escrito está» ({Mateo 4:4})."],
+["p","Pablo anticipó engaños cada vez más sutiles: gente buscando maestros que les digan lo que quieren oír ({2 Timoteo 4:3-4}) y un error poderoso para quienes no aman la verdad ({2 Tesalonicenses 2:11-12}). Es exactamente el mundo religioso confuso de hoy. Pero Jesús prometió: «conoceréis la verdad» ({Juan 8:32}). Los escritos proféticos de la Escritura son el medio de Dios para separar la verdad del error."],
+["w","funnel"],
+["q","Para pensar",["¿Cómo conocieron tú o tu familia la Iglesia Adventista? ¿Qué te atrae de ella?","¿Cómo te ha ayudado el don profético a distinguir la verdad del error?","Memoriza tu pasaje favorito de 2 Crónicas 20."]],
+["write","Escríbelo aquí"]]},
+{t:"Investiga las bendiciones",b:[
+["p","¿Cómo te ayudan estos pasajes a entender las bendiciones de la palabra profética? (De 1 Reyes 17:9-16 te mostramos el versículo final; lee la historia completa de la viuda de Sarepta en tu Biblia.)"],
+["w","cols:Recibir a los profetas de Dios|1 Reyes 17:16,Mateo 10:40-41;Escuchar y obedecer|2 Pedro 1:19,Apocalipsis 1:3;Consecuencias de apartarse|Proverbios 29:18,Jeremías 26:4-6"],
+["q","Para pensar",["¿Qué otros versículos o promesas te vienen a la mente sobre las bendiciones de la palabra profética?","Repasa el pasaje de 2 Crónicas 20 que memorizaste."]],
+["write","Escríbelo aquí"]]},
+{t:"La profecía exalta a Cristo",b:[
+["p","La profecía es un medio por el que Dios se conecta con su pueblo. Por eso el dragón se enfurece contra el remanente que guarda los mandamientos y tiene el testimonio de Jesús ({Apocalipsis 12:17}), que es el espíritu de profecía ({Apocalipsis 19:10}). Jesús es el tema central del mensaje profético del fin."],
+["p","Así fue con los apóstoles: Pablo no quiso saber otra cosa que a Cristo crucificado ({1 Corintios 2:2}) y solo se gloriaba en la cruz ({Gálatas 6:14}). La verdadera profecía siempre lleva a conocer mejor a Jesús y a comprometerse más con él."],
+["p","Los apóstoles también creyeron por el testimonio de profetas de muchos siglos. Tenemos una cadena completa de evidencias: el Antiguo Testamento anuncia al Salvador y el Nuevo lo muestra cumplido en Jesús. Elena G. de White escribió que el plan de Dios era dar a todos una oportunidad justa de desarrollar fe (The Spirit of Prophecy, t. 3, p. 182)."],
+["w","chain"],
+["p","En el fondo, la fe que salva no es un tema intelectual sino moral: es cosa del corazón. Cuando alguien cierra el corazón, la mente también se cierra. Si Jesús es el Verbo eterno que creó todo ({Juan 1:1-3}), es inseparable de los mensajes que Dios dio a sus profetas. Por medio de ellos, Jesús nos invita a conocerlo y seguirlo. ¿Aceptaremos?"],
+["q","Para pensar",["Piensa en lo inmenso del cosmos y maravíllate de que quien lo creó, Jesús, sea el mismo que murió por ti. ¿Qué esperanza te da eso?"]],
+["write","Escríbelo aquí"]]},
+{t:"Pruébalo de nuevo",b:[
+["p","Hace años, una marca de cereales quiso recuperar a clientes que se habían ido con un eslogan pegadizo: «Pruébalos de nuevo por primera vez». ¿Podría aplicarse a quienes saben mucho sobre la Biblia y Elena G. de White, pero nunca «saborearon» sus escritos?"],
+["p","Un seminario te cuenta su vida y ministerio, pero solo leyéndola por ti mismo —y en su contexto— vas a experimentar la bendición de sus mensajes. Una encuesta de Roger Dudley y Des Cummings hijo encontró que quienes la leen con regularidad tienen:"],
+["w","bless"],
+["p","Los investigadores dijeron que rara vez un estudio apunta con tanta fuerza a una sola conclusión: en cada punto sobre actitudes y prácticas, el lector regular salía mejor que el ocasional o el que nunca lee (Ministerio Adventista, julio-agosto de 1984, p. 7)."],
+["p","Este trimestre aprendimos que Dios se comunica por sus profetas. Sus mensajes nos conectan con él, santifican cada área de la vida y nos llaman a la acción, al servicio y a la evangelización personal: preparación esencial para la última proclamación mientras esperamos a Cristo."],
+["w","challenge"],
+["p","Para profundizar: Elena G. de White, Mensajes selectos, t. 1, pp. 66-69; Anna M. Galeniece, «Elena White: Pasado y presente», Adventist World (julio 2019); James R. Nix, «Las dedicadas manos de Elena G. de White»; whiteestate.org/absg/13."]]},
+{t:"Preguntas para la clase",b:[
+["f","Último inQuiere del trimestre. ¡A debatir!"],
+["q","Crean en los profetas",["¿Qué crisis enfrentaron Josafat y su pueblo? ({2 Crónicas 20:12}; 2 Crónicas 20:1-4)","¿Qué consejo le dio el profeta de Dios a Josafat? ({2 Crónicas 20:15-20})","¿Cómo bendice Dios a quienes escuchan la palabra profética? ({2 Crónicas 20:20})","¿Qué pasa cuando nos apartamos de los profetas? ({Jeremías 26:4-6})","Reflexión: pensando en el don de profecía hoy, ¿qué bendiciones recibiste de los escritos de Elena G. de White?"]],
+["q","Jesús, el mejor don",["¿Cómo exalta a Jesús el don de profecía? ({1 Corintios 2:2}; {Gálatas 6:14})","¿Cómo se llama el don de profecía en Apocalipsis y por qué será importante al final? ({Apocalipsis 12:17}; {Apocalipsis 19:10})","¿Qué pasa en nuestro corazón cuando atendemos a la palabra profética? ({2 Pedro 1:19})","Reflexión: si Jesús decide hablar por medio de profetas ({Apocalipsis 1:3}), ¿por qué es clave tomar en serio este don?"]],
+["q","Fortaleciendo los cimientos",["¿Cómo confirma la Biblia el auténtico don profético? ({2 Timoteo 3:16-17})","¿Cómo se debilitarán sutilmente las verdades bíblicas al final? ({2 Timoteo 3:13}; {2 Timoteo 4:3-4})","Reflexión: ¿qué ideas del trimestre quieres recordar y aplicar?"]],
+["write","Mis respuestas para la clase"]]}
+]}};
+
+/* ---------- Juegos ---------- */
+const QUIZ={
+12:[["¿En cuántas de las cuatro listas de dones de Pablo aparece la profecía?",["En las cuatro","En dos","Solo en Efesios","En tres"],0],
+["Según Joel 2:23, Pentecostés fue el cumplimiento de…",["La lluvia temprana","La lluvia tardía","Las señales cósmicas finales","El día del Señor"],0],
+["¿Qué texto dice que un profeta debe estar de acuerdo «con la ley y el testimonio»?",["Isaías 8:20","Números 12:6","Mateo 24:24","Daniel 10:8"],0],
+["¿Cuántas personas se bautizaron después del sermón de Pedro?",["Unas tres mil","Unas quinientas","Ciento veinte","Doce"],0],
+["Las tres marcas del mensajero del tiempo del fin son:",["Exalta a Jesús, llama al arrepentimiento, prepara para la misión","Hace milagros, predice fechas, atrae multitudes","Habla en lenguas, sana, profetiza","Escribe libros, viaja, predica"],0],
+["Según Apocalipsis 19:10, el testimonio de Jesús es…",["El espíritu de la profecía","La ley de Dios","El bautismo","La iglesia primitiva"],0],
+["Por el paralelismo de Apocalipsis 12:17, «testimonio de Jesús» se entiende mejor como…",["Un testimonio que viene de Jesús","Lo que nosotros decimos de Jesús","Un libro de Juan","Una tradición de la iglesia"],0],
+["Según la lección, la forma más eficaz de restarle relevancia a Elena G. de White es…",["Que la gente no lea sus escritos","Llamarla falsa profetisa","Decir que es antigua","Ignorar su historia"],0],
+["¿Dónde fue misionera Elena G. de White?",["Europa (1880) y Australia (1890)","Asia y África","Sudamérica","Solo en Estados Unidos"],0],
+["Además de Joel, ¿quiénes hablan de señales en el sol y la luna antes de la segunda venida?",["Jesús (Mateo 24) y Juan (Apocalipsis 6)","Moisés y Elías","Pablo y Bernabé","David y Salomón"],0]],
+13:[["¿Por medio de qué profeta respondió Dios a Josafat?",["Jahaziel","Elías","Isaías","Jeremías"],0],
+["«Creed a sus profetas, y seréis…»",["Prosperados","Perdonados","Enviados","Probados"],0],
+["Pedro compara la palabra profética con…",["Una lámpara en un lugar oscuro","Una espada de dos filos","Una semilla","Un ancla"],0],
+["¿Cuántas confesiones cristianas calculan algunos estudiosos?",["Más de 45.000","Unas 500","Unas 4.500","Más de un millón"],0],
+["¿Con qué palabras respondió Jesús al tentador?",["«Escrito está»","«Apártate»","«Consumado es»","«Sígueme»"],0],
+["«No me propuse saber algo entre vosotros, sino a Jesucristo, y a éste crucificado» está en…",["1 Corintios 2:2","Gálatas 6:14","Romanos 1:16","Filipenses 2:5"],0],
+["¿Qué encontró la encuesta de Dudley y Cummings en los lectores regulares?",["Mayor seguridad de salvación y deseo de testificar","Más conocimiento de historia","Más asistencia a seminarios","Ninguna diferencia"],0],
+["Según Proverbios 29:18, sin profecía el pueblo…",["Será disipado","Será prosperado","Será probado","Será enviado"],0],
+["¿Cuál es la estrategia de Satanás desde el Edén?",["Mezclar verdad con error","Negar que Dios existe","Prohibir la oración","Destruir los templos"],0],
+["¿Qué pueblos atacaron a Judá en tiempos de Josafat?",["Moabitas, amonitas y aliados","Asirios y babilonios","Filisteos","Egipcios"],0]]};
+const BUILD={12:{ref:"Hechos 2:17",w:"derramaré de mi Espíritu sobre toda carne, y vuestros hijos y vuestras hijas profetizarán"},13:{ref:"2 Crónicas 20:20",w:"Creed a Jehová vuestro Dios, y seréis seguros; creed a sus profetas, y seréis prosperados"}};
+const DET=[["El sábado del séptimo día es el día de reposo del cuarto mandamiento.",1,"Éxodo 20:8-11"],["Los muertos van inmediatamente al cielo.",0,"Eclesiastés 9:5"],["Los perdidos arderán en el infierno por toda la eternidad.",0,"Romanos 6:23"],["Un profeta verdadero siempre está en armonía con la Biblia.",1,"Isaías 8:20"],["Un profeta nuevo puede corregir o reemplazar la Biblia.",0,"2 Timoteo 3:16-17"],["La verdadera profecía exalta a Jesús.",1,"Apocalipsis 19:10"],["El don de profecía terminó con los apóstoles.",0,"Joel 2:28-29"],["A los profetas se los conoce por sus frutos.",1,"Mateo 7:15-20"],["Si un mensaje me emociona, seguro viene de Dios.",0,"2 Timoteo 4:3-4"],["Toda Escritura es inspirada por Dios.",1,"2 Timoteo 3:16-17"]];
+
+/* ---------- Estado ---------- */
+let S=store.get('state',{luz:0,done:{},best:{},det:0,seq:{}});
+const save=()=>{store.set('state',S);$('#luzN').textContent=S.luz};
+const addLuz=(n,msg)=>{S.luz+=n;save();toast(msg||('+'+n+' de luz'))};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=r=>r.replace('Apocalipsis','Apoc.').replace('Hechos','Hech.').replace('2 Crónicas','2 Crón.').replace('2 Timoteo','2 Tim.').replace('1 Corintios','1 Cor.').replace('Gálatas','Gál.').replace('Efesios','Efe.').replace('Proverbios','Prov.').replace('Jeremías','Jer.').replace('Romanos','Rom.').replace('2 Tesalonicenses','2 Tes.').replace('Eclesiastés','Ecl.').replace('Génesis','Gén.');
+const chip=r=>`<button class="v" data-v="${esc(r)}">${esc(short(r))}</button>`;
+const rich=s=>esc(s).replace(/\{([^}]+)\}/g,(m,r)=>chip(r.replace(/&amp;/g,'&')));
+
+/* ---------- Hoja de versículos ---------- */
+let curRef='',mem=false;
+function openV(r){curRef=r;mem=false;$('#sr').textContent=r;drawV();$('#sgo').href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=RVR1960';$('#sheet').classList.add('open');$('#sx').focus()}
+function drawV(){const t=V[curRef];$('#smem').textContent=mem?'Ver completo':'Modo memoria';
+ if(!t){$('#sv').innerHTML='<p>Abre tu Biblia en <b>'+esc(curRef)+'</b> y léelo en la versión que prefieras.</p>';$('#smem').style.display='none';return}
+ $('#smem').style.display='';
+ $('#sv').innerHTML=t.map(([n,x])=>'<sup>'+n+'</sup>'+(mem?x.split(' ').map((w,i)=>i%3==1&&w.length>3?'<span class="bl" title="Toca para revelar">'+esc(w)+'</span>':esc(w)).join(' '):esc(x))).join(' ')}
+$('#sx').onclick=()=>$('#sheet').classList.remove('open');
+$('#sheet').onclick=e=>{if(e.target.id=='sheet')$('#sheet').classList.remove('open')};
+$('#smem').onclick=()=>{mem=!mem;drawV();if(mem)toast('Toca los espacios para revelarlos')};
+$('#sv').onclick=e=>{if(e.target.classList.contains('bl')){e.target.classList.add('r');if(!document.querySelector('#sv .bl:not(.r)'))addLuz(3,'¡Versículo completo! +3 de luz')}};
+$('#scopy').onclick=async()=>{const t=V[curRef];if(!t)return;try{await navigator.clipboard.writeText(t.map(v=>v[1]).join(' ')+' ('+curRef+', RV1909)');toast('Copiado')}catch(e){toast('No se pudo copiar')}};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#sheet').classList.remove('open')});
+document.addEventListener('click',e=>{const b=e.target.closest('.v');if(b){e.preventDefault();openV(b.dataset.v)}});
+
+/* ---------- Widgets ---------- */
+const W={};
+W.gifts=()=>{const lists=[["Romanos 12:6-8",[["Profecía","pro"],["Servicio"],["Enseñanza","mae"],["Exhortación"],["Generosidad"],["Liderazgo"],["Misericordia"]]],["1 Corintios 12:8-10",[["Palabra de sabiduría"],["Palabra de conocimiento"],["Fe"],["Sanidad","san"],["Milagros","mil"],["Profecía","pro"],["Discernimiento de espíritus"],["Lenguas","len"],["Interpretación de lenguas"]]],["1 Corintios 12:28",[["Apóstoles","apo"],["Profetas","pro"],["Maestros","mae"],["Milagros","mil"],["Sanidad","san"],["Ayudantes"],["Administradores"],["Lenguas","len"]]],["Efesios 4:11",[["Apóstoles","apo"],["Profetas","pro"],["Evangelistas"],["Pastores"],["Maestros","mae"]]]];
+ let i=0;return{h:`<div class="box"><h3>Las cuatro listas de dones</h3><p class="hint">Toca un don para ver en cuántas listas aparece.</p><div class="lists">${lists.map(([r,g])=>`<div><h4>${esc(r)}</h4>${g.map(([n,k])=>`<button class="g" data-k="${k||'x'+(i++)}">${esc(n)}</button>`).join('')}</div>`).join('')}</div><div class="res" id="gres"></div></div>`,
+ init(el){const pick=k=>{const bs=el.querySelectorAll('.g');let c=0;bs.forEach(b=>{const on=b.dataset.k==k;b.classList.toggle('hit',on);if(on)c++});el.querySelector('#gres').textContent=`Aparece en ${c} de 4 listas`+(k=='pro'?' — ¡en todas!':'')};el.querySelectorAll('.g').forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('pro')}}};
+W.traits=()=>{const T=[["Llamados por Dios","A menudo se sienten indignos y no quieren, pero obedecen (1 Reyes 19:16, 19-21; Isaías 6)."],["Dios les habla","Por visiones, sueños o palabras audibles, sobre el futuro o el presente de las naciones ({Números 12:6}; Daniel 2)."],["Fenómenos físicos","Pueden perder las fuerzas o dejar de respirar, y ser fortalecidos de golpe (Daniel 10:8-10, 18-19)."],["Diversas formas de comunicar","De palabra (Hechos 21:10-12), con dramatizaciones (Ezequiel 4) o por cartas (Apocalipsis 2–3); a veces con ayudantes como Baruc (Jeremías 36:1-4)."],["En armonía con los anteriores","Dios no se contradice ({Isaías 8:20})."],["Mensaje y vida coherentes","El contenido y el estilo de vida muestran el origen divino ({Mateo 7:15-20})."],["Habrá falsificaciones","Satanás falsifica el don: habrá falsos profetas al final ({Mateo 24:24}; {2 Pedro 2:1})."]];
+ return{h:`<div class="box"><h3>Así actúan los profetas en la Biblia</h3><p class="hint">Toca cada tarjeta para darla vuelta.</p><div class="grid">${T.map(([a,b],i)=>`<div class="flip" role="button" tabindex="0" data-i="${i}"><b>${i+1}</b><strong>${esc(a)}</strong><span class="back" hidden>${rich(b)}</span></div>`).join('')}</div></div>`,
+ init(el){el.querySelectorAll('.flip').forEach(c=>{const t=e=>{if(e.target.closest('.v'))return;c.classList.toggle('on');c.querySelector('.back').hidden=!c.classList.contains('on')};c.onclick=t;c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();t(e)}}})}}};
+W.mark=ref=>{const k='mk:'+ref;return{h:`<div class="box"><h3>Marca ${esc(ref)}</h3><p class="hint">Elige una herramienta y toca las palabras. Se guarda en este dispositivo.</p><div class="tools"><button class="chip on" data-m="c">◯ Rodear: se repite</button><button class="chip" data-m="u">Subrayar: importante</button><button class="chip" data-m="l">Conectar ideas</button><button class="chip" data-m="z">Borrar</button></div><div class="mk">${V[ref].map(([n,t])=>'<sup>'+n+'</sup>'+t.split(' ').map((w,i)=>`<span data-w="${n}-${i}">${esc(w)}</span>`).join(' ')).join(' ')}</div><p class="note">Reina-Valera 1909. En «Conectar ideas» cada toque cambia el color: une con el mismo color las palabras relacionadas.</p></div>`,
+ init(el){let m='c';const st=store.get(k,{});const paint=s=>{s.className=st[s.dataset.w]||''};el.querySelectorAll('.mk span').forEach(s=>{paint(s);s.onclick=()=>{const w=s.dataset.w,c=st[w]||'';if(m=='z')delete st[w];else if(m=='l'){const o=['l1','l2','l3'];st[w]=o[(o.indexOf(c)+1)%3]}else st[w]=c==m?'':m;paint(s);store.set(k,st)}});el.querySelectorAll('.tools .chip').forEach(b=>b.onclick=()=>{m=b.dataset.m;el.querySelectorAll('.tools .chip').forEach(x=>x.classList.toggle('on',x==b))})}}};
+W.rain=()=>{const P=[["Pentecostés","31 d. C.","La lluvia temprana: el Espíritu derramado, la iglesia nace y unas tres mil personas se bautizan.","Hechos 2:17-21",8],["Hoy","","Vivimos entre las dos lluvias. Dios sigue guiando a su iglesia y la prepara para la cosecha.","Joel 2:23",3],["Lluvia tardía","Antes del fin","El derramamiento final del Espíritu, con hijos e hijas que profetizan, para madurar la cosecha.","Joel 2:28-29",22],["Segunda venida","El día del Señor","Las señales en el sol, la luna y las estrellas anuncian la venida de Jesús.","Mateo 24:29-30",0]];
+ return{h:`<div class="box"><h3>Las dos lluvias</h3><p class="hint">Toca cada punto de la línea.</p><div class="tl">${P.map((p,i)=>`<button data-i="${i}" style="left:${[6,38,70,94][i]}%" aria-label="${esc(p[0])}">${i+1}</button>`).join('')}</div><div class="tlL"><span>Pentecostés</span><span>Hoy</span><span>Lluvia tardía</span><span>Venida</span></div><div class="rain" aria-hidden="true"></div><h3 id="rt"></h3><p id="rd" style="margin:0"></p></div>`,
+ init(el){const sel=i=>{const p=P[i];el.querySelectorAll('.tl button').forEach((b,j)=>b.classList.toggle('on',i==j));el.querySelector('#rt').textContent=p[0]+(p[1]?' · '+p[1]:'');el.querySelector('#rd').innerHTML=esc(p[2])+' '+chip(p[3]);const r=el.querySelector('.rain');r.innerHTML=Array.from({length:p[4]},()=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*1.1).toFixed(2)}s"></i>`).join('');r.style.background=i==3?'linear-gradient(#2a1414,#8a2b1f)':''};el.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>sel(+b.dataset.i));sel(0)}}};
+W.marks=()=>{const M=[["Exalta a Jesús","Pedro predicó un mensaje centrado en Cristo.","Exaltó a Jesús y las Escrituras en sus discursos y escritos."],["Llama al arrepentimiento","Unas tres mil personas se arrepintieron y se bautizaron.","Llamó a los adventistas y a otros a un arrepentimiento sincero."],["Prepara para la misión","Nació un pueblo equipado para la misión: la iglesia.","Instó a todos a participar en la misión en favor de los perdidos."]];
+ return{h:`<div class="box"><h3>La prueba del mensajero del tiempo del fin</h3><p class="hint">Toca cada marca para comparar Pentecostés con el ministerio de Elena G. de White.</p><div class="grid">${M.map((m,i)=>`<div class="flip" role="button" tabindex="0"><b>✓</b><strong>${esc(m[0])}</strong><span class="back" hidden><em>Pentecostés:</em> ${esc(m[1])}<br><em>Elena G. de White:</em> ${esc(m[2])}</span></div>`).join('')}</div><p class="note">Según la lección, hoy sus escritos siguen acercando a las personas a Jesús y preparándolas para su regreso.</p></div>`,init:W.traits().init}};
+W.cols=spec=>{const c=spec.split(';').map(x=>{const[a,b]=x.split('|');return[a,b.split(',')]});return{h:`<div class="box"><div class="grid">${c.map(([a,b])=>`<div><h3>${esc(a)}</h3><div class="chips">${b.map(chip).join('')}</div></div>`).join('')}</div></div>`}};
+W.testimony=()=>({h:`<div class="box"><h3>¿Testimonio acerca de Jesús o de parte de Jesús?</h3><p class="hint">El griego permite las dos lecturas. Compáralas.</p><div class="chips"><button class="chip on" data-t="0">Acerca de Jesús</button><button class="chip" data-t="1">De parte de Jesús</button></div><p id="tx" style="margin-top:12px"></p><button class="btn ghost" id="tpar">Ver la pista del paralelismo</button><div id="tp" hidden><div class="par"><div>mandamientos <u>de</u> Dios<small>vienen de Dios</small></div><span class="eq">⇄</span><div>testimonio <u>de</u> Jesús<small>viene de Jesús</small></div></div><div class="par"><div>testimonio de Jesús</div><span class="eq">=</span><div>espíritu de profecía<small>Apocalipsis 19:10</small></div></div><p>Conclusión: el testimonio de Jesús es algo que Jesús da: la revelación profética a su iglesia.</p></div></div>`,
+ init(el){const T=["Los creyentes dan testimonio sobre Jesús y lo dan a conocer por la misión (así traduce Apocalipsis 19:10 la PDT).","Jesús revela la verdad a su iglesia: «el mensaje que les dio Jesús» (así traduce Apocalipsis 19:10 la TLA)."];const s=i=>{el.querySelector('#tx').textContent=T[i];el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==i))};el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>s(+b.dataset.t));s(0);el.querySelector('#tpar').onclick=e=>{el.querySelector('#tp').hidden=false;e.target.hidden=true}}});
+W.strategies=()=>{const T=[["Hacerla irrelevante","«Escribió en otra época, no tiene nada que ver con nosotros»."],["Sembrar la duda","Cuestionar sus afirmaciones proféticas y tildarla de falsa profetisa."],["Que no la leas","La más eficaz: convencer a la generación actual de no leer sus escritos por sí misma."]];
+ return{h:`<div class="box"><h3>Tres estrategias del enemigo</h3><p class="hint">Toca para descubrirlas. ¿Cuál te afecta más a ti?</p><div class="grid">${T.map((t,i)=>`<div class="flip" role="button" tabindex="0"><b>${i+1}</b><strong>${esc(t[0])}</strong><span class="back" hidden>${esc(t[1])}</span></div>`).join('')}</div></div>`,init:W.traits().init}};
+W.lamp=()=>({h:`<div class="lamp" id="lmp"><div><b>2 Pedro 1:19</b><br>${esc(V["2 Pedro 1:19"][0][1])}</div><div class="dark"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="lon">Encender la lámpara</button>${chip("2 Pedro 1:18-19")}</div>`,
+ init(el){const l=el.querySelector('#lmp');const mv=e=>{const r=l.getBoundingClientRect();l.style.setProperty('--x',(e.clientX-r.left)+'px');l.style.setProperty('--y',(e.clientY-r.top)+'px')};l.addEventListener('pointermove',mv);l.addEventListener('pointerdown',mv);el.querySelector('#lon').onclick=()=>{l.classList.toggle('lit')}}});
+W.seq=()=>{const E=["Moabitas, amonitas y aliados marchan contra Judá","Josafat convoca al pueblo a ayunar y buscar a Dios","Ora: «a ti volvemos nuestros ojos»","Jahaziel profetiza: «no es vuestra la guerra, sino de Dios»","Al amanecer: «creed a sus profetas, y seréis prosperados»","El pueblo alaba y Dios les da la victoria"];
+ return{h:`<div class="box"><h3>Ordena la historia de Josafat</h3><p class="hint">Toca los eventos en el orden correcto.</p><div class="seq" id="sq"></div><div class="fb" id="sqf"></div></div>`,
+ init(el){let n=0;const o=E.map((t,i)=>[t,i]).sort(()=>Math.random()-.5);const box=el.querySelector('#sq');box.innerHTML=o.map(([t,i])=>`<button data-i="${i}"><b></b>${esc(t)}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(+b.dataset.i==n){b.classList.add('ok');b.querySelector('b').textContent=++n;if(n==E.length){el.querySelector('#sqf').textContent='¡Perfecto! Así se gana una batalla: orando, creyendo y alabando.';if(!S.seq[13]){S.seq[13]=1;addLuz(10,'¡Historia ordenada! +10 de luz')}}}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}})}}};
+W.funnel=()=>({h:`<div class="box fun"><h3>El filtro de la verdad</h3><p class="hint">Activa los filtros bíblicos que usa la lección y mira cuántas opciones quedan.</p><div class="checks"><label><input type="checkbox" id="f1"> Guardo el sábado del cuarto mandamiento</label><label><input type="checkbox" id="f2"> No creo que los muertos vayan ya al cielo ni que ardan para siempre</label></div><div class="row"><span>Confesiones cristianas (más de 45.000, según algunos estudiosos)</span><i style="width:100%"></i></div><div class="row"><span id="r2">Después del filtro del sábado</span><i id="b2" style="width:100%"></i></div><div class="row"><span id="r3">Después del filtro del estado de los muertos</span><i id="b3" style="width:100%"></i></div><p class="res" id="fr"></p><p class="note">Porcentajes de la lección: el sábado descarta un 99,5 % y el segundo filtro, el 99,5 % de lo que queda. Las barras están exageradas para que se vean.</p></div>`,
+ init(el){const u=()=>{const a=el.querySelector('#f1').checked,b=el.querySelector('#f2').checked;el.querySelector('#b2').style.width=a?'8%':'100%';el.querySelector('#b3').style.width=a&&b?'1.5%':a?'8%':'100%';el.querySelector('#r2').textContent='Después del filtro del sábado'+(a?': queda un 0,5 %':'');el.querySelector('#r3').textContent='Después del filtro del estado de los muertos'+(a&&b?': queda un 0,5 % de ese 0,5 %':'');el.querySelector('#fr').textContent=a&&b?'Si estas dos doctrinas son importantes para ti, ¿a dónde más podrías ir sino a la Iglesia Adventista del Séptimo Día?':''};el.querySelectorAll('input').forEach(i=>i.onchange=u);u()}});
+W.chain=()=>{const P=[["Miqueas 5:2","Nacerá en Belén","Mateo 2:1"],["Isaías 7:14","Nacerá de una virgen","Mateo 1:22-23"],["Zacarías 9:9","Llega humilde, sobre un asno","Mateo 21:4-5"],["Salmos 22:18","Echan suertes sobre su ropa","Juan 19:24"],["Isaías 53:5","Herido por nuestras rebeliones","1 Pedro 2:24"]];
+ return{h:`<div class="box"><h3>La cadena de evidencias</h3><p class="hint">Une cada profecía con su cumplimiento: toca una de la izquierda y luego su pareja. <span class="note">(Actividad extra, no está en el folleto.)</span></p><div class="pairs"><div id="ca"></div><div id="cb"></div></div><div class="fb" id="cf"></div></div>`,
+ init(el){const sh=a=>a.map((x,i)=>[x,i]).sort(()=>Math.random()-.5);let s=-1,ok=0;el.querySelector('#ca').innerHTML=sh(P).map(([p,i])=>`<button data-a="${i}"><b>${esc(p[0])}</b><br>${esc(p[1])}</button>`).join('');el.querySelector('#cb').innerHTML=sh(P).map(([p,i])=>`<button data-b="${i}"><b>${esc(p[2])}</b><br>Cumplido en Jesús</button>`).join('');el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;el.querySelectorAll('[data-a]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');s=+b.dataset.a});el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(s<0||b.classList.contains('ok'))return;if(+b.dataset.b==s){b.classList.add('ok');el.querySelector(`[data-a="${s}"]`).classList.replace('sel','ok');s=-1;if(++ok==P.length){el.querySelector('#cf').textContent='¡Cadena completa! El Antiguo Testamento anuncia y el Nuevo muestra a Jesús.';addLuz(10)}}else{el.querySelector('#cf').textContent='Esa no es la pareja, prueba otra.'}})}}};
+W.bless=()=>({h:`<div class="grid" style="margin:16px 0">${["Una relación más profunda e íntima con Jesús","Mayor seguridad de la salvación","Culto familiar más regular","Mayor deseo de testificar"].map((t,i)=>`<div class="flip on"><b>${i+1}</b><strong>${esc(t)}</strong></div>`).join('')}</div>`});
+W.challenge=()=>{const B=["El camino a Cristo","El Deseado de todas las gentes","Los hechos de los apóstoles","Profetas y reyes","El conflicto de los siglos"];
+ return{h:`<div class="box"><h3>Reto: pruébalo de nuevo por primera vez</h3><p class="hint">Elige un libro y marca cada día que leas al menos un capítulo esta semana.</p><div class="chips" id="cb">${B.map((b,i)=>`<button class="chip" data-b="${i}">${esc(b)}</button>`).join('')}</div><div class="checks" id="cd" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 16px">${["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"].map((d,i)=>`<label><input type="checkbox" data-d="${i}"> ${d}</label>`).join('')}</div><p class="note">Profetas y reyes trae un capítulo sobre el reinado de Josafat.</p></div>`,
+ init(el){const st=store.get('reto',{b:-1,d:[]});const u=()=>{el.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',+x.dataset.b==st.b));el.querySelectorAll('[data-d]').forEach(x=>x.checked=st.d.includes(+x.dataset.d));store.set('reto',st)};el.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{st.b=+x.dataset.b;u()});el.querySelectorAll('[data-d]').forEach(x=>x.onchange=()=>{const d=+x.dataset.d;st.d=x.checked?[...st.d,d]:st.d.filter(y=>y!=d);if(x.checked)addLuz(2);u()});u()}}};
+
+/* ---------- Render ---------- */
+let cur=12,dayI=0,qtm;
+const tabs=n=>[...DAYS.map((d,i)=>[d,'Día '+(i+1)]),["Juego","Desafío"],["Resumen","Cierre"]];
+function cards(){$('#lcards').innerHTML=[12,13].map(n=>{const l=L[n],d=Object.keys(S.done).filter(k=>k.startsWith(n+'-')).length;return`<button class="lcard" data-l="${n}"><span class="n">Lección ${n} · ${esc(l.k.split('·')[1])}</span><h2>${esc(l.t)}</h2><span>${esc(l.idea)}</span><div class="bar"><i style="width:${d/9*100}%"></i></div><small>${d} de 9 secciones · ${S.best[n]!=null?'mejor puntaje del desafío: '+S.best[n]:'desafío sin jugar'}</small></button>`}).join('');document.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>go(+b.dataset.l,0))}
+function go(n,i){cur=n;dayI=i;location.hash='leccion-'+n;show()}
+function show(){const h=location.hash.match(/leccion-(1[23])/);if(!h){$('#home').style.display='';$('#lesson').style.display='none';cards();return}
+ if(+h[1]!=cur){cur=+h[1];dayI=0}
+ $('#home').style.display='none';$('#lesson').style.display='block';const l=L[cur];$('#lk').textContent='Lección '+cur+' · '+l.k;$('#lt').textContent=l.t;
+ $('#steps').innerHTML=tabs().map(([a,b],i)=>`<button class="${i==dayI?'on':''} ${S.done[cur+'-'+i]?'done':''}" data-i="${i}"><b>${a}</b>${b}</button>`).join('');
+ $('#steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{dayI=+b.dataset.i;show();scrollTo({top:0,behavior:'smooth'})});
+ $('#steps .on').scrollIntoView({inline:'center',block:'nearest'});
+ clearInterval(qtm);const D=$('#day');const inits=[];
+ if(dayI<7){const d=l.days[dayI];let html=`<span class="tag">${DAYS[dayI]} · Día ${dayI+1}</span><h2>${esc(d.t)}</h2>`;
+  d.b.forEach((b,j)=>{const[t,a,c]=b;
+   if(t=='p')html+=`<p>${rich(a)}</p>`;
+   else if(t=='f')html+=`<div class="faroSays">${mini}<p>${rich(a)}</p></div>`;
+   else if(t=='quote')html+=`<blockquote>${esc(a)}<small>${esc(c)}</small></blockquote>`;
+   else if(t=='q')html+=`<div class="q"><h3>${esc(a)}</h3><ul>${c.map(x=>`<li>${rich(x)}</li>`).join('')}</ul></div>`;
+   else if(t=='write'){const id=`n-${cur}-${dayI}-${j}`;html+=`<div class="write"><label for="${id}">${esc(a)}</label><textarea id="${id}" placeholder="Escribe aquí tus ideas, preguntas y descubrimientos…">${esc(store.get(id,''))}</textarea><small>Se guarda solo en este dispositivo.</small></div>`}
+   else if(t=='w'){const[nm,arg]=a.split(/:(.*)/);const w=W[nm](arg);html+=`<div data-w="${j}">${w.h}</div>`;if(w.init)inits.push([j,w.init])}});
+  html+=`<div class="nav">${dayI>0?'<button class="btn ghost" id="prev">← Anterior</button>':'<span></span>'}<button class="btn" id="next">${S.done[cur+'-'+dayI]?'Siguiente →':'Marcar como estudiado (+10) →'}</button></div>`;
+  D.innerHTML=html}
+ else if(dayI==7)D.innerHTML=gameHTML();
+ else D.innerHTML=sumHTML();
+ inits.forEach(([j,f])=>f(D.querySelector(`[data-w="${j}"]`)));
+ D.querySelectorAll('textarea').forEach(t=>t.oninput=()=>store.set(t.id,t.value));
+ const nx=$('#next'),pv=$('#prev');
+ if(pv)pv.onclick=()=>{dayI--;show();scrollTo({top:0})};
+ if(nx)nx.onclick=()=>{if(!S.done[cur+'-'+dayI]){S.done[cur+'-'+dayI]=1;addLuz(10,'Día estudiado: +10 de luz')}dayI++;show();scrollTo({top:0})};
+ if(dayI==7)initGame();if(dayI==8)initSum()}
+window.addEventListener('hashchange',show);
+$('#goHome').onclick=()=>{location.hash='inicio'};
+$('#startBtn').onclick=()=>go(12,0);
+
+/* ---------- Juego ---------- */
+function gameHTML(){return`<span class="tag">Desafío · Lección ${cur}</span><h2>Desafío del faro</h2><p>Diez preguntas, 20 segundos cada una. Cuanto más rápido respondas, más luz ganas.</p>
+<div class="game" id="qz"><div class="ghead"><span id="qn">Listo para empezar</span><span id="qs"></span></div><div class="timer"><i id="qt"></i></div><div class="gq" id="qq">¿Cuánto recuerdas de esta semana?</div><div class="gopts" id="qo"><button id="qgo">Empezar el desafío</button></div></div>
+<div class="game"><h3>Arma el versículo</h3><p class="hint">${esc(BUILD[cur].ref)} · Toca las palabras en orden. Toca una palabra colocada para devolverla.</p><div class="built" id="bb"></div><div class="pool" id="bp"></div><div class="fb" id="bf"></div><button class="btn ghost" id="br" style="color:#fff;border-color:#ffffff55">Reiniciar</button></div>
+${cur==13?`<div class="game det"><h3>Detector de la verdad</h3><p class="hint">¿Es bíblico o no? Usa la Palabra como detector.</p><div class="ghead"><span id="dn"></span><span id="ds"></span></div><div class="st" id="dt"></div><div class="bs"><button id="dno" style="background:var(--acc);color:#fff">No bíblico</button><button id="dsi" style="background:var(--sage);color:#10200f">Bíblico</button></div><div class="fb" id="df"></div></div>`:''}
+<div class="nav"><button class="btn ghost" id="prev">← Día 7</button><button class="btn" id="next">Ver el resumen →</button></div>`}
+function initGame(){
+ const Q=QUIZ[cur].map(q=>{const o=q[1].map((t,i)=>[t,i==q[2]]).sort(()=>Math.random()-.5);return[q[0],o]}).sort(()=>Math.random()-.5);
+ let i=0,sc=0,left;clearInterval(qtm);
+ const ask=()=>{if(i>=Q.length){clearInterval(qtm);$('#qn').textContent='¡Terminado!';$('#qq').textContent=`Puntaje: ${sc} puntos de luz`;$('#qo').innerHTML='<button id="qgo">Jugar de nuevo</button>';$('#qgo').onclick=()=>{initGame()};if(sc>(S.best[cur]||0))S.best[cur]=sc;addLuz(sc,`+${sc} de luz`);return}
+  const[q,o]=Q[i];$('#qn').textContent=`Pregunta ${i+1} de ${Q.length}`;$('#qs').textContent=sc+' pts';$('#qq').textContent=q;$('#qo').innerHTML=o.map(([t,ok],j)=>`<button data-j="${j}">${esc(t)}</button>`).join('');left=20;$('#qt').style.width='100%';clearInterval(qtm);
+  qtm=setInterval(()=>{if(!$('#qt')){clearInterval(qtm);return}left-=.1;$('#qt').style.width=(left/20*100)+'%';if(left<=0){pick(-1)}},100);
+  $('#qo').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.j))};
+ const pick=j=>{clearInterval(qtm);const o=Q[i][1];$('#qo').querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(o[k][1])b.classList.add('ok');else if(k==j)b.classList.add('no')});if(j>=0&&o[j][1])sc+=5+Math.round(left/4);i++;setTimeout(()=>{if($('#qo'))ask()},1300)};
+ $('#qgo').onclick=ask;
+ const words=BUILD[cur].w.split(' ');let built=[];let pool=words.map((w,k)=>[w,k]).sort(()=>Math.random()-.5);
+ const db=()=>{$('#bb').innerHTML=built.map(([w,k],x)=>`<button data-x="${x}">${esc(w)}</button>`).join('');$('#bp').innerHTML=pool.map(([w,k],x)=>`<button data-x="${x}">${esc(w)}</button>`).join('');
+  $('#bp').querySelectorAll('button').forEach(b=>b.onclick=()=>{built.push(pool.splice(+b.dataset.x,1)[0]);chk();db()});
+  $('#bb').querySelectorAll('button').forEach(b=>b.onclick=()=>{pool.push(built.splice(+b.dataset.x,1)[0]);db()})};
+ const chk=()=>{if(pool.length==0){const ok=built.map(b=>b[0]).join(' ')==BUILD[cur].w;$('#bf').textContent=ok?'¡Exacto! Ya lo tienes en la memoria.':'Casi… revisa el orden y toca las palabras para moverlas.';if(ok)addLuz(10,'¡Versículo armado! +10 de luz')}else $('#bf').textContent=''};
+ $('#br').onclick=()=>{pool=words.map((w,k)=>[w,k]).sort(()=>Math.random()-.5);built=[];$('#bf').textContent='';db()};db();
+ if(cur==13){const D=[...DET].sort(()=>Math.random()-.5);let d=0,ds=0;const nd=()=>{if(d>=D.length){$('#dt').textContent=`Detectaste ${ds} de ${D.length}`;$('#dn').textContent='¡Fin!';$('#dsi').disabled=$('#dno').disabled=true;addLuz(ds);return}$('#dn').textContent=`${d+1} de ${D.length}`;$('#ds').textContent=ds+' aciertos';$('#dt').textContent=D[d][0]};
+  const an=v=>{if(d>=D.length)return;const[s,ok,r]=D[d];const good=v==ok;if(good)ds++;$('#df').innerHTML=(good?'✔ Correcto. ':'✘ Revisa: ')+(ok?'Es bíblico ':'No es bíblico ')+chip(r);d++;nd()};
+  $('#dsi').onclick=()=>an(1);$('#dno').onclick=()=>an(0);nd()}
+}
+
+/* ---------- Resumen ---------- */
+function sumHTML(){const l=L[cur];const d=Object.keys(S.done).filter(k=>k.startsWith(cur+'-')).length;return`<span class="tag">Resumen · Lección ${cur}</span><h2>Lo que nos llevamos</h2><div class="sum">
+<div class="big"><h3>${esc(l.idea)}</h3>${cur==13?'<p style="margin:0">Y con esto cerramos el trimestre de El don de profecía.</p>':''}</div>
+<div class="stats"><div><b>${d}/9</b>secciones</div><div><b>${S.best[cur]??'–'}</b>mejor desafío</div><div><b>${S.luz}</b>luz total</div></div>
+<h3>Puntos clave para recordar</h3><div class="kp">${l.key.map(k=>`<div>${esc(k)}</div>`).join('')}</div>
+<h3>Día por día</h3><ol>${l.recap.map((r,i)=>`<li><b>${DAYS[i]}:</b> ${esc(r)}</li>`).join('')}</ol>
+<div class="faroSays">${mini}<p>${cur==12?'La semana que viene: cómo la palabra profética bendice a quienes la escuchan.':'¡Gracias por estudiar conmigo todo el trimestre! Sigue «probando» la palabra profética por ti mismo.'}</p></div>
+<button class="btn" id="cpy">Copiar mi resumen y mis notas</button>
+<div class="nav"><button class="btn ghost" id="prev">← Desafío</button><button class="btn" id="next2">${cur==12?'Ir a la lección 13 →':'Volver al inicio'}</button></div></div>`}
+function initSum(){if(!S.done[cur+'-8']){S.done[cur+'-8']=1;save()}
+ $('#next2').onclick=()=>cur==12?go(13,0):(location.hash='inicio');
+ $('#cpy').onclick=async()=>{const l=L[cur];let t=`InVerso · Lección ${cur}: ${l.t}\n\n${l.idea}\n\nPuntos clave:\n- ${l.key.join('\n- ')}\n\nMis notas:\n`;l.days.forEach((d,i)=>d.b.forEach((b,j)=>{if(b[0]=='write'){const v=store.get(`n-${cur}-${i}-${j}`,'');if(v)t+=`\n[${DAYS[i]} · ${b[1]}]\n${v}\n`}}));try{await navigator.clipboard.writeText(t);toast('Resumen copiado')}catch(e){toast('No se pudo copiar')}}}
+
+$('#luzN').textContent=S.luz;
+const tips=["¡Hola! Soy Faro. Toca cualquier cita verde y te muestro el versículo.","En «Modo memoria» escondo palabras del versículo para que practiques.","Cada día estudiado me da +10 de luz. ¡Enciéndeme!"];let tp=0;
+setInterval(()=>{if($('#home').style.display!='none'){tp=(tp+1)%tips.length;$('#homeBubble').textContent=tips[tp]}},6000);
+show();
+}
+</script>
+</body>
+</html>
